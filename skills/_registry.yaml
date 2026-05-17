@@ -1,0 +1,63 @@
+# Evaluation Sub-Skills Registry
+# Each entry describes a composable evaluation capability.
+# Agents read this file first to understand what's available.
+
+skills:
+  - name: agent-judge
+    file: agent-judge.md
+    description: "Agent-as-a-Judge 定性评测：按预设维度对生成结果打分、比较、排名"
+    when_to_use: "需要定性判断生成质量时；定量指标无法捕捉的差异；模型对比"
+    requires:
+      - "生成样本（视频/图像序列）"
+      - "评分标准 rubric（可用默认或自定义）"
+    outputs: "per-sample scores, rankings, qualitative summary"
+    evolves: "评分标准会根据使用反馈自动调整"
+
+  - name: failure-analysis
+    file: failure-analysis.md
+    description: "失败模式归纳：观察 bad cases，聚类分析，提炼失败模式，形成研究假设"
+    when_to_use: "模型表现不佳时；需要理解为什么失败；寻找改进方向"
+    requires:
+      - "生成样本"
+      - "质量评分（来自其他子技能或人工标注）"
+    outputs: "failure pattern files in knowledge/failure-patterns/"
+    evolves: "失败模式库持续积累，已解决的模式标记为 resolved"
+
+  - name: video-quality
+    file: video-quality.md
+    description: "视频生成质量定量评测：FVD, FID, LPIPS, SSIM 等"
+    when_to_use: "需要定量对比生成质量时；快速粗筛"
+    requires:
+      - "生成样本"
+      - "参考数据集"
+    outputs: "metric scores (FVD, FID, LPIPS, SSIM)"
+    evolves: "采样策略和阈值根据经验调整"
+
+  - name: physics-consistency
+    file: physics-consistency.md
+    description: "物理规律符合度评测：物体运动、碰撞、重力、流体等"
+    when_to_use: "关注生成视频中物理行为的真实性时"
+    requires:
+      - "生成样本（含物体运动的场景）"
+    outputs: "physics scores per category, violation examples"
+    evolves: "物理测试用例根据发现的失败模式扩展"
+
+  - name: temporal-coherence
+    file: temporal-coherence.md
+    description: "时序连贯性评测：帧间一致性、长期依赖、因果关系"
+    when_to_use: "关注视频时间维度的连贯性时"
+    requires:
+      - "生成样本（多帧视频）"
+    outputs: "coherence scores, inconsistency timestamps"
+    evolves: "评测窗口和方法根据模型能力调整"
+
+  - name: controllability
+    file: controllability.md
+    description: "条件控制精度与泛化能力评测：prompt 遵循度、OOD 泛化、zero-shot"
+    when_to_use: "关注模型对输入条件的响应精度和泛化能力时"
+    requires:
+      - "生成样本"
+      - "对应的控制条件/prompt"
+      - "（可选）OOD 测试集"
+    outputs: "control accuracy, generalization scores"
+    evolves: "测试 prompt 集根据应用场景扩展"

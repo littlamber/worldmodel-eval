@@ -1,0 +1,35 @@
+# Team Defaults
+# Shared configuration for the team. Individual overrides via command arguments.
+# Modify this file to match your team's environment.
+
+compute:
+  num_gpus: 4
+  gpu_type: "A100"  # or "H100", "4090", etc.
+  launcher: "torchrun"  # or "deepspeed"
+  deepspeed_config: null  # path to ds_config.json if using deepspeed
+
+data:
+  train_path: "/data/train"
+  eval_path: "/data/eval"
+  reference_path: "/data/reference"  # real videos for FVD/FID computation
+
+generation:
+  default_num_samples: 256  # for quick eval; use 2048 for publication-quality
+  resolution: [256, 256]
+  num_frames: 16
+  fps: 8
+  fixed_seeds: [42, 123, 456, 789]  # for reproducibility
+
+tracking:
+  platform: "wandb"  # "wandb" or "mlflow"
+  project: "world-model"
+  entity: "research-team"  # W&B team name or MLflow tracking URI
+
+evaluation:
+  default_profile: "quick"  # which eval_profile to use by default
+  auto_eval_on_complete: true  # auto-trigger eval when training finishes
+  auto_distill: true  # auto-trigger distillation when conditions met
+
+git:
+  auto_commit_knowledge: true  # auto-commit knowledge base changes
+  commit_prefix: "[eval]"  # prefix for auto-commits

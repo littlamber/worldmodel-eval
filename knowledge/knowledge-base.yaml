@@ -1,0 +1,53 @@
+# World Model Evaluation Knowledge Base
+# This file is the "brain" of the evaluation system.
+# It accumulates team insights and evolves over time.
+# Keep this file compact — detailed evidence lives in failure-patterns/ and experiment logs.
+
+version: 1
+last_distilled: null
+
+# Distilled insights from evaluation experience
+insights: []
+# Example:
+# - id: "ins-001"
+#   insight: "FVD requires >=2048 samples for stable measurement; below this variance is too high"
+#   confidence: high
+#   source_experiments: ["exp-004", "exp-005"]
+#   contributed_by: ["researcher_a"]
+#   last_validated: "2026-05-17"
+#   access_count: 0
+#   tags: ["fvd", "methodology"]
+
+# Recommended evaluation flow (evolves based on experience)
+evaluation_strategy:
+  recommended_flow:
+    - step: 1
+      skill: "video-quality"
+      purpose: "Quick quantitative screening — catch obvious regressions"
+      condition: "always"
+    - step: 2
+      skill: "agent-judge"
+      purpose: "Qualitative assessment — catch issues metrics miss"
+      condition: "always"
+    - step: 3
+      skill: "failure-analysis"
+      purpose: "Deep dive on bad cases — form hypotheses"
+      condition: "when step 1 or 2 reveals issues"
+    - step: 4
+      skill: "physics-consistency"
+      purpose: "Physics rule compliance check"
+      condition: "when physics-related changes were made"
+    - step: 5
+      skill: "temporal-coherence"
+      purpose: "Temporal consistency check"
+      condition: "when temporal architecture was modified"
+    - step: 6
+      skill: "controllability"
+      purpose: "Control precision and generalization"
+      condition: "when conditioning mechanism was changed"
+
+# High-level learnings about evaluation methodology
+meta_learnings: []
+# Example:
+# - "When quantitative metrics improve but qualitative assessment worsens, trust qualitative"
+# - "Always run failure-analysis after a significant architecture change, even if metrics look good"

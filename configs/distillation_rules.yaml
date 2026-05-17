@@ -1,0 +1,57 @@
+# Distillation Rules
+# Defines when and how the knowledge base is automatically distilled.
+# The agent checks these conditions at the end of every evaluation cycle.
+
+# Auto-trigger conditions (ANY one met → trigger distillation)
+triggers:
+  - name: "insight_count_exceeded"
+    condition: "insights.length > 25"
+    description: "知识条目超过25条时触发整合"
+
+  - name: "failure_pattern_count_exceeded"
+    condition: "failure_patterns.count > 15"
+    description: "失败模式超过15个时触发整合"
+
+  - name: "experiment_interval"
+    condition: "experiments_since_last_distill >= 5"
+    description: "每5次实验后触发一次整合"
+
+  - name: "time_interval"
+    condition: "days_since_last_distill >= 7"
+    description: "超过7天未整理时触发"
+
+# Distillation rules
+rules:
+  merge:
+    description: "合并相似的 insights"
+    criteria: "两条 insight 描述同一现象的不同方面，可以合并为更通用的表述"
+    action: "保留更通用的表述，合并 source_experiments 和 contributed_by"
+
+  promote:
+    description: "提升高价值 insights 的置信度"
+    criteria: "access_count >= 5 且 last_validated 在最近30天内"
+    action: "confidence 提升一级（low→medium, medium→high）"
+
+  demote:
+    description: "降低过时 insights 的置信度"
+    criteria: "last_validated 超过60天 且 access_count < 2"
+    action: "confidence 降低一级（high→medium, medium→low）"
+
+  archive:
+    description: "归档不再有用的条目"
+    criteria: "confidence == low 且 last_validated 超过90天"
+    action: "移入 _archived 区域，不再主动加载"
+
+  failure_pattern_resolve:
+    description: "标记已解决的失败模式"
+    criteria: "最近3次实验中该模式出现频率 < 5%"
+    action: "status 改为 resolved，蒸馏时降低权重"
+
+# Capacity limits
+limits:
+  max_active_insights: 30
+  max_active_failure_patterns: 20
+  max_meta_learnings: 10
+
+# Post-distillation report
+report_format: "Distilled: merged {merged}, promoted {promoted}, demoted {demoted}, archived {archived}"

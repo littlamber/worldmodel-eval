@@ -1,0 +1,18 @@
+# Quick Evaluation Profile
+# Fast turnaround (~5 min), for rapid iteration.
+# Use when you want a quick sanity check, not a thorough assessment.
+
+name: "quick"
+description: "快速评测，5分钟内完成，用于快速迭代验证"
+estimated_time: "5 min"
+
+skills:
+  - name: video-quality
+    config:
+      metrics: [fvd]
+      num_samples: 256
+
+  - name: agent-judge
+    config:
+      dimensions: [overall_quality]
+      num_samples: 10

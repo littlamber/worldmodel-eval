@@ -1,0 +1,36 @@
+# Full Evaluation Profile
+# Comprehensive assessment across all dimensions.
+# Use for important checkpoints, paper submissions, or milestone evaluations.
+
+name: "full"
+description: "全面评测，覆盖所有维度，用于重要 checkpoint"
+estimated_time: "30-60 min"
+
+skills:
+  - name: video-quality
+    config:
+      metrics: [fvd, fid, lpips, ssim]
+      num_samples: 2048
+
+  - name: agent-judge
+    config:
+      dimensions: all  # use all dimensions in default-rubric.yaml
+      num_samples: 50
+
+  - name: physics-consistency
+    config:
+      tests: [object_permanence, gravity, collision, trajectory_smoothness]
+
+  - name: temporal-coherence
+    config:
+      methods: [optical_flow, clip_similarity, motion_smoothness]
+      window_size: 32
+
+  - name: controllability
+    config:
+      tests: [prompt_adherence, ood_generalization, compositional]
+
+  - name: failure-analysis
+    config:
+      auto_select_bad_cases: true
+      bottom_percentile: 20

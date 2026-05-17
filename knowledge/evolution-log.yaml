@@ -1,0 +1,33 @@
+# Knowledge Base Evolution Log
+# Records every change to the knowledge system for traceability.
+# Each entry documents what changed, why, and what triggered it.
+
+entries: []
+# Example:
+# - date: "2026-05-17"
+#   type: "new_insight"
+#   description: "Added insight about FVD sample sensitivity"
+#   trigger: "exp-004 vs exp-005 showed 30% FVD variance with 512 samples"
+#   affected_files: ["knowledge-base.yaml"]
+#
+# - date: "2026-05-18"
+#   type: "new_failure_pattern"
+#   description: "Added 'object-disappearance-after-occlusion' pattern"
+#   trigger: "failure-analysis on exp-015 found 16% of bad cases match this pattern"
+#   affected_files: ["failure-patterns/object-disappearance-after-occlusion.yaml"]
+#
+# - date: "2026-05-20"
+#   type: "rubric_update"
+#   description: "Added 'fluid_behavior' dimension to Agent-Judge rubric"
+#   trigger: "Repeated water artifacts not captured by existing dimensions"
+#   affected_files: ["judging-criteria/default-rubric.yaml"]
+#
+# - date: "2026-05-25"
+#   type: "distillation"
+#   description: "Merged 3 similar insights, archived 2 low-confidence entries"
+#   trigger: "Auto-trigger: insights count exceeded 25"
+#   affected_files: ["knowledge-base.yaml"]
+#   details:
+#     merged: 3
+#     archived: 2
+#     promoted: 1

@@ -1,0 +1,47 @@
+# Default Judging Rubric for Agent-as-a-Judge
+# Defines scoring dimensions and criteria for qualitative evaluation.
+# This file evolves over time as the team discovers new quality dimensions.
+
+version: 1
+scale: 5  # 1-5 scoring scale
+
+dimensions:
+  - name: overall_quality
+    description: "整体视觉质量和真实感"
+    criteria:
+      5: "视觉上无法与真实视频区分"
+      4: "高质量，仅有极细微的不自然感"
+      3: "质量可接受，有明显但不严重的瑕疵"
+      2: "质量较差，多处明显不自然"
+      1: "质量很差，明显是生成的/崩坏的"
+
+  - name: object_permanence
+    description: "物体在遮挡、出画后是否保持存在和属性一致"
+    criteria:
+      5: "物体在所有遮挡/出画场景中完全保持一致"
+      4: "轻微属性变化（如颜色微调）但身份保持"
+      3: "物体属性有明显变化但仍可识别"
+      2: "物体部分消失或严重变形"
+      1: "物体完全消失或变成完全不同的物体"
+
+  - name: motion_naturalness
+    description: "物体和场景的运动是否自然流畅"
+    criteria:
+      5: "运动完全自然，符合物理直觉"
+      4: "运动基本自然，偶有轻微不协调"
+      3: "运动有明显不自然之处但整体可接受"
+      2: "运动明显不自然，多处违反物理直觉"
+      1: "运动完全不自然，如悬浮/瞬移/穿透"
+
+  - name: temporal_consistency
+    description: "帧间过渡是否平滑，有无闪烁/跳变"
+    criteria:
+      5: "完全平滑的帧间过渡，无任何闪烁"
+      4: "极偶尔的轻微闪烁，不影响观看"
+      3: "有可注意到的闪烁或跳变，但不频繁"
+      2: "频繁闪烁或明显跳变"
+      1: "严重闪烁，几乎每帧都不连贯"
+
+# Note: Team members can add custom dimensions in judging-criteria/custom/
+# The agent will suggest new dimensions when failure-analysis reveals
+# issues not captured by existing dimensions.
